@@ -4,12 +4,6 @@ from llm_extraction import extract_event_with_llm
 from conflict_chekker import check_conflict
 from kw_filter import filter_disaster_news
 import json
-
-
-def load_demo_events():
-
-    with open("demo_disaster.json", "r") as f:
-        return json.load(f)
     
 def load_demo_news():
 
@@ -51,7 +45,6 @@ def run_disaster_agent(itinerary_str, llm):
         disaster_articles = filter_disaster_news(articles)
 
         events = []
-        # events = load_demo_events()
 
         # 3. Extract structured events
         for article in disaster_articles:

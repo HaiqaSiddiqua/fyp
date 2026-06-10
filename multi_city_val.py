@@ -18,7 +18,7 @@ load_dotenv()
 api_key = os.environ.get("API_KEY")
 
 llm = ChatOpenAI(
-    model="deepseek/deepseek-v3.2",
+    model="openai/gpt-5.2",
     base_url="https://openrouter.ai/api/v1",
     temperature=0,
 )
@@ -380,7 +380,7 @@ class TravelPlanner:
 
     4. Extraction Rules:
     - If user says "solo", infer 1 adult and 0 kids.
-    - If user says "family", ask how many adults and kids.
+    - If user says "family", ask how many adults and kids. No. of adults and and kids should sum up to the total family size if mentioned. If not mentioned, just store the numbers as provided.
     - If user gives total trip dates but not per-city days, ask once for number of days per city in a grouped way.
     - If per-city days are given but total dates are missing, ask for total start date.
     - If both are given, do not ask again.
